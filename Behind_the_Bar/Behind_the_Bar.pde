@@ -104,7 +104,7 @@ void createArtwork() {
   int columns = max(1, ceil(sqrt(shiftCount)));
   int rows = max(1, ceil((float)shiftCount / columns));
 
-  float regionWidth = width / (float)columns;
+
   float regionHeight = height / (float)rows;
 
   int shiftIndex = 0;
@@ -126,6 +126,13 @@ void createArtwork() {
 
     int column = shiftIndex % columns;
     int line = shiftIndex / columns;
+
+    // Calculate how many shifts are in this row
+    int shiftsInRow = min(columns,
+      shiftCount - line * columns);
+
+    // Adjust the width to fill the entire row
+    float regionWidth = width / (float)shiftsInRow;
 
     float regionX = column * regionWidth;
     float regionY = line * regionHeight;
